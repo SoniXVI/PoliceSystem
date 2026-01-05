@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Reports & Analytics";
+}
+
+<h1>Reports & Analytics</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-center mb-3">
+            <div class="card-body">
+                <h3>@ViewBag.TotalCases</h3>
+                <p>Total Cases</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center mb-3">
+            <div class="card-body">
+                <h3>@ViewBag.OpenCases</h3>
+                <p>Open Cases</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center mb-3">
+            <div class="card-body">
+                <h3>@ViewBag.ClosedCases</h3>
+                <p>Closed Cases</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3 class="mt-4">Top Officers by Case Load</h3>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Officer</th>
+            <th>Assigned Cases</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var officer in ViewBag.OfficerStats)
+        {
+            <tr>
+                <td>@officer.FullName</td>
+                <td>@officer.CaseCount</td>
+            </tr>
+        }
+    </tbody>
+</table>

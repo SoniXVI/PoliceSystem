@@ -1,0 +1,27 @@
+﻿@model PoliceSystem.Models.Evidence
+
+@{
+    ViewData["Title"] = "Upload Evidence";
+    var caseId = ViewBag.CaseId;
+}
+
+<h1>Upload Evidence for Case @caseId</h1>
+
+<form asp-action="Upload" asp-route-caseId="@caseId" method="post" enctype="multipart/form-data">
+    <div class="form-group">
+        <label for="file">Select File</label>
+        <input type="file" name="file" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label for="storageLocation">Storage Location (optional)</label>
+        <input type="text" name="storageLocation" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Upload</button>
+    <a class="btn btn-secondary" asp-controller="Evidence" asp-action="Index" asp-route-caseId="@caseId">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

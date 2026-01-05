@@ -1,0 +1,39 @@
+﻿@model IEnumerable<PoliceSystem.Models.Evidence>
+
+@{
+    ViewData["Title"] = "Evidence";
+    var caseId = ViewBag.CaseId;
+}
+
+<h1>Evidence for Case @caseId</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Upload" asp-route-caseId="@caseId">Upload New Evidence</a>
+    <a class="btn btn-secondary" asp-controller="Cases" asp-action="Details" asp-route-id="@caseId">Back to Case</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>File Name</th>
+            <th>Uploaded By</th>
+            <th>Uploaded At</th>
+            <th>Storage Location</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.FileName</td>
+                <td>@item.UploadedBy?.FullName</td>
+                <td>@item.UploadedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@item.StorageLocation</td>
+                <td>
+                    <a class="btn btn-sm btn-info" asp-controller="Evidence" asp-action="Download" asp-route-id="@item.Id">Download</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
